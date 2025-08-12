@@ -1,0 +1,23 @@
+import discord
+import random
+from reciclaje import analizar_objetos
+from discord.ext import commands
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix= '%', intents = intents)
+
+@bot.event
+async def on_ready():
+    print(f'✅ Ha iniciado sesión como {bot.user}')
+
+@bot.command()
+async def hola(ctx):
+    await ctx.send('hola soy el bot')
+
+@bot.command()
+async def reciclar(ctx,*,objeto):
+    respuesta = analizar_objetos(objeto)
+
+    await ctx.send(f'lo hsre enseguida --> {respuesta}')
+bot.run('tu token va aqui')
